@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — CAD.Like.audio |
+| [INTERFACES.md](INTERFACES.md) | APK.softapp.EDITORS.CAD.Like.audio — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — EDITORS.CAD.Like.audio |
 <!-- /wiki:index -->
