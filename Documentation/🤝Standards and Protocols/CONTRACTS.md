@@ -150,3 +150,24 @@ Vocabulary comes from the monorepo `contracts/ifc/connectors.json` and `signal-f
 | `npm run example` | writes `Drawings/` | `package.json:19` |
 | `.apk.deploy.ini` | site `cad.like.audio`, `local_dir = dist` | `.apk.deploy.ini:9` |
 | Deploy env names | `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR`, mapped to `CAD_FTP_*` slots | `.apk.deploy.ini:17` |
+
+## Additions: fragment overrides, library messages, script variables
+
+| Contract | Detail | Kept at |
+|---|---|---|
+| `#…?bim=<url>` | BIM API base for writes; `localStorage cad.bimApi` wins; default `<origin>/api/bim` | `src/shell/bimProjects.ts:50-56` |
+| `#…?bimLibrary=<url>` | library app address; `cad.bimLibraryUrl` wins; default `<origin>/library/` on https, else port 8160 | `src/components/conceptLibrary/BimLibraryTab.tsx:59-68` |
+| GET `/api/bim/health` | asked (2.5 s limit) to see that the library is live; an `.html` address is a published copy and is not asked | `src/components/conceptLibrary/BimLibraryTab.tsx:71-81` |
+| `apk.bim.library@1` | sends `{type: "lens", lens}`; receives `{type: "part", bim \| part, ref}` and `{type: "wide", on}` | `src/components/conceptLibrary/BimLibraryTab.tsx:145-160` |
+
+### Script and test variables
+
+| Variable | Use | Kept at |
+|---|---|---|
+| `PUPPETEER` | path of the puppeteer package for the headless scripts | `scripts/webifc-headless.mjs:29` |
+| `CHROME` | browser for the headless scripts; default `/usr/bin/google-chrome` | `scripts/webifc-headless.mjs:48` |
+| `PART` | part that the wire-gesture script places; default `meyer-sound/09-087-001-11` | `scripts/wire-gestures-headless.mjs:34` |
+| `DEBUG_SHOTS` | keep screenshots and hint text of that script | `scripts/wire-gestures-headless.mjs:164-184` |
+| `BIM_SRC` | `DATABASE.server.BIM/SRC` for the blocks-palette script | `scripts/blocks-palette-headless.mjs:34` |
+| `CAD_IFC_OUT`, `KICAD_OUT` | tests write their IFC, DXF or KiCad output into this folder | `src/io/exportDxf/dxfIfc.test.ts:65`, `src/io/kicad/kicadSheet.test.ts:67` |
+| `BIG_PICTURE_SAMPLES=write` | the contract test rewrites the samples | `src/io/bigPicture/bigPictureContract.test.ts:79` |
