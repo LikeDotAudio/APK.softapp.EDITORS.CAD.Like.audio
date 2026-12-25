@@ -4,17 +4,13 @@
 
 ---
 
+**Read:** [User manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Design ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
+
+---
+
 ## Hosting
 
-Published by `.github/workflows/deploy.yml` on every push to `main`: to GitHub Pages, and over FTPS to the Varial host that serves https://cad.like.audio/ today.
-
-**Live now:** https://likedotaudio.github.io/APK.softapp.EDITORS.CAD.Like.audio/
-
-> **Note:** the custom domain `cad.like.audio` is switched off until its DNS is in place. GitHub redirects the github.io address to the custom domain as soon as one is set, so setting it before DNS resolves breaks the link above. To switch it on:
->
-> 1. At the `like.audio` DNS host (Varial Hosting), add a CNAME `cad.like.audio` → `likedotaudio.github.io` (and remove the old A record pointing at the FTPS host).
-> 2. Wait until `dig +short cad.like.audio` answers with GitHub's addresses.
-> 3. Set the domain: `gh api -X PUT repos/LikeDotAudio/APK.softapp.EDITORS.CAD.Like.audio/pages -f cname=cad.like.audio`, then tick *Enforce HTTPS* in Settings → Pages once the certificate is issued.
+The site is https://cad.like.audio/. `.apk.deploy.ini` gives the steps: `npm ci`, `npm test`, `npm run build`, then `dist/` goes over FTPS. The APK.audio monorepo's `.apk.scripts/deploy_all.py` runs them. This replaced the GitHub Actions workflow on 2026-10-31, and GitHub Pages is no longer published.
 
 ---
 

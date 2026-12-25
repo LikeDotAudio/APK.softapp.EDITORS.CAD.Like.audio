@@ -54,6 +54,14 @@ main.tsx → App.tsx → EditorStore (src/state)  ← pointer/keys via state/act
 
 **Not carried** — no picker for linetype or lineweight on the layer row (they arrive from an opened DXF); edges have no colour of their own, so they are always BYLAYER; a DIMENSION is read as the lines, arrows and text of its anonymous block (the measurement is no longer live); a SPLINE and an oval ELLIPSE arrive as polylines (a round ELLIPSE as a true arc); a nested INSERT inside a file's BLOCK is flattened into that block's geometry (`src/io/importDxf/normalizeDxf.ts`), so the inner block is no longer its own symbol there. An old-style POLYLINE is read with its VERTEX/SEQEND run as the LWPOLYLINE it draws (bulges and closure kept); a polygon or polyface mesh POLYLINE is a 3D surface and is not drawn. A placement has one scale, so a model-space INSERT whose x and y scale differ (a mirror in one axis included) inserts a derived block `<NAME>_X<sx>_Y<sy>` holding the stretched geometry — from the file's BLOCK, or from the session's definition when the file does not define it (`dxfBlockFromDef`; a fill's opacity is not carried into the stretch). Whatever an open reads past — entity types the importer has no reader for (3DFACE, LEADER, IMAGE, ATTRIB, …) and mesh POLYLINEs — is counted by type in `DxfParseResult.skipped` and named in the open's hint (`Not imported: 3DFACE ×12, …`) and in the console.
 
+## Around the drawing
+
+* **Blocks palette and library** — `src/components/sidebar/blocks/`, `src/shell/bimProjects.ts` and `src/components/conceptLibrary/` read a project's devices from BIM, place them and report each placement back.
+* **Model files** — `src/io/ifc/` writes and reads the drawing as IFC4X3_ADD2; `src/state/actions/ifcFile.ts` uses the vendored `APKSoftapp.saveModel`.
+* **KiCad** — `src/io/kicad/` writes the sheet as a KiCad project.
+* **Puck** — `src/viewport/puck/` folds the OS shell's SpaceMouse frames into pan and zoom, once per animation frame.
+* **Cables and fly-offs** — `src/flow/cables.ts`, `src/flow/fly.ts`.
+
 ## Files
 
 | Path | What |

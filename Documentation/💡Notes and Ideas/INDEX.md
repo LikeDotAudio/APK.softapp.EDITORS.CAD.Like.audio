@@ -8,4 +8,5 @@ Loose notes and ideas not yet filed.
 | Page | What |
 |---|---|
 | [3D canvas.md](3D%20canvas.md) | 3D canvas |
+| [DEVELOPMENT-IDEAS.md](DEVELOPMENT-IDEAS.md) | Design ideas in CAD.Like.audio |
 <!-- /wiki:index -->
