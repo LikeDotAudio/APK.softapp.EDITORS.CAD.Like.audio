@@ -111,7 +111,7 @@ The Parallel tool and the Rotate tool have no working key. Select them on the to
 
 - Coordinates are millimetres in memory. The unit selector changes only the display.
 - A spline and an oval ellipse open as polylines.
-- A nested block inside a file block is flattened.
+- The editor flattens a nested block inside a file block.
 - Edges have no colour of their own. They use the layer colour.
 - The Big Picture body limit is 4 MB.
 - The whole application is one bundle.
