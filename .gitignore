@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 *.log
+
+# Vendor material is not published. Keep your own copy here; it stays untracked.
+/src/connectors/Video/DIGITAL VIDEO TRANSMISSION DISTANCE (rev 16 - 20 Feb 2019).pdf
