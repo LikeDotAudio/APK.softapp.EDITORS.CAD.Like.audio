@@ -125,8 +125,8 @@ Schema `contract/host@1/host.schema.json`, samples `contract/host@1/samples.json
 
 | Item | Value | Kept at |
 |---|---|---|
-| SpaceMouse puck | `{apkos:'puck', action:'move', pan, zoom, consumers}` from the OS shell | `src/viewport/puck/puckFrame.ts:6` |
-| Pop-out hand-over | BroadcastChannel `handover` | `src/shell/hostBridge/hostHandover.ts:50` |
+| SpaceMouse puck | `{apkos:'puck', action:'move', pan, zoom, consumers}` from the OS shell | `src/viewport/puck/puckFrame.ts:28` |
+| Pop-out hand-over | BroadcastChannel `cad.like.audio/handover` | `src/shell/hostBridge/hostHandover.ts:31` |
 
 ## Files and standards
 
@@ -171,3 +171,31 @@ Vocabulary comes from the monorepo `contracts/ifc/connectors.json` and `signal-f
 | `BIM_SRC` | `DATABASE.server.BIM/SRC` for the blocks-palette script | `scripts/blocks-palette-headless.mjs:34` |
 | `CAD_IFC_OUT`, `KICAD_OUT` | tests write their IFC, DXF or KiCad output into this folder | `src/io/exportDxf/dxfIfc.test.ts:65`, `src/io/kicad/kicadSheet.test.ts:67` |
 | `BIG_PICTURE_SAMPLES=write` | the contract test rewrites the samples | `src/io/bigPicture/bigPictureContract.test.ts:79` |
+
+## Additions: audit
+
+| Contract | Detail | Kept at |
+|---|---|---|
+| Who is the host | the parent window; else the opener when the fragment has `host=`. Messages need that source and the same origin | `src/shell/hostBridge/hostBridge.ts:207`, `src/shell/hostBridge/hostBridge.ts:317` |
+| `hello` flags | `bimDrops: true` sends library drops to the host; `library: true` sends the 📚 and 📖 presses to the host | `src/shell/hostBridge/hostBridge.ts:233` |
+| `toHost.kicad` fields | `name, files, zip` (base64), `placed, nets, skipped` | `src/shell/hostBridge/hostBridge.ts:304` |
+| `floorplan` | a `File`: `.dxf`, `.ifc`, or an image to trace | `src/shell/hostBridge/hostBridge.ts:358` |
+| `handover` | token `[A-Za-z0-9_-]{1,64}`; messages `{kind: 'want' \| 'session' \| 'taken', token, session?}`; receiver waits 4 s, sender offers 15 s; `userAuth` is removed | `src/shell/hostBridge/hostHandover.ts:31-40` |
+| Big Picture write | POST `{schema, ifc, base}`; answer `{saved_at, digest, groups, placements}`; the page sends no more than 4 MB | `src/io/bigPicture/bigPictureApi.ts:142-163` |
+| IndexedDB | object store `store`; keys `current_active_session`, `current_active_session_ifc`, prefix `recent_file_data_`; 8 recent files | `src/io/browserStorage/openDB.ts:16`, `src/io/browserStorage/SavedSession.ts:59-64`, `src/io/recentFiles/RecentFileEntry.ts:13-14` |
+| Library frame URL | `mode=pick`, `lens` (when not `part`), `theme=dark`, `tokens=<JSON colours>`; pop-out window name `apk-bim-library` | `src/components/conceptLibrary/BimLibraryTab.tsx:84-92` |
+| Project socket | `<library address>/ws`; a message `{type: 'projects'}` causes a new read | `src/shell/bimProjects.ts:59`, `src/components/sidebar/blocks/BlocksPaletteSection.tsx:81` |
+| Library search | GET `<bim api>/search?per=40&physical=1&q=` | `src/components/sidebar/blocks/BlocksPaletteSection.tsx:121` |
+| Project import | PUT `<bim api>/projects/<id>` `{name, source, csv}` or `{name, source, devices}`; files `.csv`, `.json` | `src/shell/bimProjects.ts:115-124` |
+| Picker script | `/APK%3AOS/system/bim/library/picker.js`, then the `apk.audio` copy; sets `window.APKLibrary` | `src/shell/apkLibrary.ts:15` |
+| Puck consumers | `consumers.cad` or `consumers.schematic` set to `false` ignores the move | `src/viewport/puck/puckFrame.ts:28` |
+| Build | dev port 5173; `base: './'`; defines `__BUILD_STAMP__`, `__REPO_URL__` | `vite.config.ts` |
+
+## Audit coverage
+
+This repository has about 780 first-party source files. They were NOT all read. This audit is partial for this repository.
+
+Read (comment lines left out, long lines cut): `src/shell/entrance.ts`, `src/shell/bimProjects.ts`, `src/shell/softapp.ts`, `src/shell/apkLibrary.ts`, `src/shell/hostBridge/hostBridge.ts`, `blockHost.ts`, `hostHandover.ts`, `hostDrag.ts`, `src/viewport/puck/puckFrame.ts`, `src/io/bigPicture/bigPictureApi.ts`, `src/io/browserStorage/SavedSession.ts`, `openDB.ts`, `src/io/recentFiles/RecentFileEntry.ts`, `vite.config.ts`, `package.json`, `display.json`, `.apk.deploy.ini`, `index.html`.
+Read in part: `src/io/ifc/partTypes.ts`, `src/components/conceptLibrary/BimLibraryTab.tsx` (lines 50-200), `src/components/sidebar/blocks/BlocksPaletteSection.tsx` (lines 70-135), `contract/host@1/host.schema.json` (message names and property names).
+Searched only, not read: all other files under `src/` (for storage, fetch, message, drag type, file type and `APK_` names). The IFC, DXF and KiCad file content is not checked field by field.
+Not read: the other files of `src/components/`, `src/connectors/`, `src/core/`, `src/flow/`, `src/geometry/`, `src/image/`, `src/io/`, `src/model/`, `src/render/`, `src/shell/hostBridge/`, `src/state/`, `src/tools/`, `src/tokens/`, `src/vendor/`, `src/viewport/`; `scripts/`; `test/`; `contract/big-picture@*` and `contract/validate.mjs`; `tsconfig.json`; `README.md`; `public/`, `dist/`, `reference/`, `Drawings/`.
